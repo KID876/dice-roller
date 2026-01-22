@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dice Roller Simulator</title>
+
+        <style> 
+            h1{
+                text-align: center;
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 60px;
+                margin: 20px;
+                padding: 10px;
+                color: #fe0303;                
+                background-color:#ffffff
+            }
+
+            body{
+                background-color: #000000;
+                background-image: url(Life\ is\ a.PNG);
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+                background-position: center;
+            }
+            p{
+                text-align: center;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 20px;
+                margin: 5px;
+                padding: 5px;
+                color: #f6f4f4;  
+                font-weight: bold;   
+                background-color: #000000;            
+            }
+            
+          .dice-container {
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             gap: 20px; /* space between dice */             
+            }
+
+        #dice-image1, #dice-image2 {
+             width: 300px;
+             height: 400px;
+             transition: transform 0.2s;
+             
+         } 
+
+
+            .buttonContainer{
+                text-align: center;
+                margin-top: -50px;
+            }
+            #roll-button{
+                font-size: 20px;
+                padding: 10px 20px;
+                background-color: #f28c28;
+                border: none;
+                cursor: pointer;
+                border-radius: 10px;
+
+            }
+
+            button:hover{
+                background-color: #673401;
+            }
+
+            #result{
+                text-align: center;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 24px;
+                margin: 20px;
+                color: #f8f7f7; 
+                font-weight: bold;  
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Dice Roller</h1>
+        <p>One who doesn't roll a dice can never expect to score a six!</p>
+        <div id="dice-display" class="dice-container">
+            <img id="dice-image1" src="dice6.png" alt="Dice">
+            <img id="dice-image2" src="dice6.png" alt="Dice">
+        </div> 
+        <div class="buttonContainer">
+            <button id="roll-button" onclick="rollDice()">Roll Dice</button>
+        </div>
+        <div id="result"></div>
+
+        <script>            
+            
+            const rollButton = document.getElementById('roll-button');
+            const diceDisplay = document.getElementById('dice-display');
+            const resultDisplay = document.getElementById('result');            
+            const diceImages = [
+                'dice1.png',
+                'dice2.png',
+                'dice3.png',
+                'dice4.png',
+                'dice5.png',
+                'dice6.png'
+            ];
+            const die1 = document.getElementById('dice-image1');
+            const die2 = document.getElementById('dice-image2');
+
+            rollButton.addEventListener('click', rollDice);
+
+            function rollDice(){
+                
+                rollButton.disabled = true;
+                resultDisplay.textContent = "Rolling...";
+                let rollTime = 1000;
+                let interval = 80;
+
+                const rollInterval = setInterval(() => {
+                    const randomIndex1 = Math.floor(Math.random() * 6);
+                    const randomIndex2 = Math.floor(Math.random() * 6);
+                    die1.src = diceImages[randomIndex1];
+                    die2.src = diceImages[randomIndex2];
+                    die1.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+                    die2.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+                }, interval);
+
+                setTimeout(() => {
+                    clearInterval(rollInterval);
+                    const finalRoll1 = Math.floor(Math.random() * 6) + 1;
+                    const finalRoll2 = Math.floor(Math.random() * 6) + 1;
+                    die1.src = diceImages[finalRoll1 - 1];
+                    die2.src = diceImages[finalRoll2 - 1];
+                    die1.style.transform = 'rotate(0deg)';
+                    die2.style.transform = 'rotate(0deg)';
+                    const total = finalRoll1 + finalRoll2;
+                    resultDisplay.textContent = `You rolled a ${total}!`;
+                    rollButton.disabled = false;
+                }, rollTime);
+
+            }
+        </script>
+    </body>
+</html>
